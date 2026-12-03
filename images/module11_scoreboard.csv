@@ -1,0 +1,7 @@
+﻿Strategy,Test AUC,What it is
+genomics-only,0.563,"40 expression PCs, one model (best single)"
+imaging-only,0.495,"24 imaging PCs, one model"
+clinical-only,0.550,"5 clinical columns, one model"
+late,0.558,average of the three single-model probabilities
+early,0.438,"69 columns side by side, one model"
+joint,0.469,per-modality encoders trained with the classifier

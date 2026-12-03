@@ -169,3 +169,21 @@ device = torch.device("cuda" if torch.cuda.is_available()
 ```
 
 Graded notebook: `BIOT6900_Module10_Assignment.ipynb`, built from the Notebook 2 template (`NEW:`/`CHANGED:` comments mark my edits). Confounder: a Gaussian blur patch on tumour tiles. The data subset (`data/pathmnist_tumour_vs_normal_subset.npz`) is committed so the notebook re-runs as-is.
+
+### Module 11
+Target: tumor stage (early, stage 1–2, vs. late, stage 3–4). Notebook: `BIOT6900_Module11_Assignment.ipynb`. It needs only numpy, pandas, scikit-learn and matplotlib.
+
+I couldn't find the real TCGA-BRCA data, so the notebook ran on the synthetic stand-in:
+- The loader looks for `data/brca_multimodal.npz`, the instructor-prepared cohort (expression, slide-image embeddings and clinical data, already joined). I couldn't find this file, so the loader fell back to its synthetic stand-in. The notebook prints `DATA SOURCE: SYNTHETIC STAND-IN (not real data)`.
+- The image embeddings are made from the diagnostic slides by a CNN and can't be downloaded, so I couldn't build the file myself. Notebook 2 has a live UCSC Xena option for expression and clinical data, but the assignment starter doesn't include it, and it still needs the embeddings file (`data/brca_image_embeddings.csv`), which I also don't have.
+- The stand-in has 950 patients with 800 genes, a 128-feature image embedding and 4 clinical fields (age, stage, subtype, node status). 616 patients have imaging, so the matched cohort is 616.
+- The numbers are illustrative, not real TCGA results. For staging in particular, the stand-in assigns stage at random and doesn't link it to the expression or imaging data, so I expected the models to score near chance (AUC around 0.5).
+
+Report: `Nicholas Adrogue — BIOT 6900 Module 11.pdf`. The scoreboard figure and result tables are in `images/` (`module11_scoreboard.png`, `module11_scoreboard.csv`, `module11_subgroups.csv`, `module11_missing_modality.csv`).
+
+Pipeline: built the matched cohort (patients with all three modalities), split it 70/30 (431 train, 185 test), reduced expression to 40 PCs and imaging to 24 PCs with scaling and PCA fit on the training split only, then compared each modality alone with late, early and joint fusion.
+
+Key results:
+- As expected, every strategy scored near chance: genomics 0.563, imaging 0.495, clinical 0.550, late 0.558, early 0.438, joint 0.469. With 185 test patients, all of these are within normal random variation around 0.5, which is also consistent with no leakage.
+- By PAM50 subtype, LumB was the weakest group (AUC 0.302, n=44). Basal (n=35) and Her2 (n=30) were too small to trust.
+- When imaging was removed, late fusion went from 0.558 to 0.568 and early fusion (imaging filled with the training mean) from 0.438 to 0.520. Imaging carried no stage signal here, so removing it removed noise.
