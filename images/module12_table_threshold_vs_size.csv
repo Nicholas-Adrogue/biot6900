@@ -1,0 +1,4 @@
+enrolled_population,event_rate,patients_needed,patients_to_screen
+All quartiles (chosen design),0.56,588,588
+Q3+Q4,0.76,433,866
+Q4 only,0.91,360,1441

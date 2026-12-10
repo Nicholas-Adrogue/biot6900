@@ -187,3 +187,11 @@ Key results:
 - As expected, every strategy scored near chance: genomics 0.563, imaging 0.495, clinical 0.550, late 0.558, early 0.438, joint 0.469. With 185 test patients, all of these are within normal random variation around 0.5, which is also consistent with no leakage.
 - By PAM50 subtype, LumB was the weakest group (AUC 0.302, n=44). Basal (n=35) and Her2 (n=30) were too small to trust.
 - When imaging was removed, late fusion went from 0.558 to 0.568 and early fusion (imaging filled with the training mean) from 0.438 to 0.520. Imaging carried no stage signal here, so removing it removed noise.
+
+### Module 12
+Disease: Alzheimer's disease (MCI → dementia conversion). Notebook: `BIOT6900_Module12_Graded_ClinicalTrials.ipynb`. It needs `pip install lifelines requests` and a network connection for the registry pull (it falls back to `ctgov_cache.csv`).
+
+- The patient cohort (Parts A–D) is SYNTHETIC, generated in the notebook (seed 1386377), because no AD time-to-event cohort was available. The ClinicalTrials.gov landscape (Parts E–F) is REAL, pulled for "Alzheimer Disease".
+- Everything ran. The only step not tested is the treatment-by-marker interaction (Part C), because the synthetic cohort has no treatment arm, so I argued prognostic vs predictive from the biology.
+
+Report: `Nicholas Adrogue — BIOT 6900 Module 12.pdf`. Figures and tables are in `images/` (`module12_*`).
